@@ -1,0 +1,140 @@
+/*
+ * tokens.css — 統一デザイントークン（shadcn/ui + Tailwind CSS v4 形式）
+ *
+ * 使い方: 新規プロジェクトの globals.css の :root / .dark をこの内容で置き換える。
+ * ベース: shadcn/ui "neutral" テーマ + インディゴアクセント（Linear/Stripe/Notion系の業界コンセンサス色）
+ * 直接編集せず、色を変えたい場合はこのファイルを更新して全プロジェクトに反映すること。
+ */
+
+:root {
+  /* --- Surface --- */
+  --background: oklch(1 0 0);                 /* ページ背景: 白 */
+  --foreground: oklch(0.145 0 0);             /* 基本テキスト: near-black */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+
+  /* --- Accent: インディゴ (≈ #4e56c9) --- */
+  --primary: oklch(0.51 0.17 277);
+  --primary-foreground: oklch(0.985 0 0);
+  --primary-hover: oklch(0.43 0.17 277);     /* 主ボタンのホバー。ΔL0.08暗く（ホバーは常にモードの地色から遠ざける: ライト=暗く/ダーク=明るく） */
+
+  /* --- Secondary / Muted / Accent --- */
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --secondary-hover: oklch(0.90 0 0);         /* 副ボタンのホバー兼「muted系面(0.97)上のホバー」。0.94ではmuted面と差0.03で不足 */
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.94 0 0);                  /* 白面上のホバー。白面(1.0)との明度差0.06を確保（0.97では差0.03で見えない）。選択・現在地は --selected-bg を使う */
+  --accent-foreground: oklch(0.205 0 0);
+  --selected-bg: oklch(0.932 0.027 279.1);    /* 選択・現在地の専用背景。primary透過ではなく固定色 */
+
+  /* --- Semantic --- */
+  --destructive: oklch(0.577 0.245 27.3);     /* red-600相当 */
+  --destructive-foreground: oklch(0.985 0 0);
+  --destructive-button: oklch(0.577 0.245 27.3);
+  --destructive-button-hover: oklch(0.49 0.20 27.3);   /* ΔL0.087暗く（有彩色ボタンのホバーはΔL0.08以上） */
+  --success: oklch(0.627 0.17 149.2);         /* emerald-600相当 */
+  --warning: oklch(0.769 0.161 70.1);         /* amber-500相当 */
+
+  /* --- Border / Input / Ring --- */
+  --border: oklch(0.922 0 0);                 /* ヘアライン */
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.51 0.17 277);               /* フォーカスリング = primary */
+
+  /* --- Chart (データ可視化用・使用順) --- */
+  --chart-1: oklch(0.51 0.17 277);            /* indigo (primary) */
+  --chart-2: oklch(0.6 0.12 184);             /* teal */
+  --chart-3: oklch(0.646 0.222 41.1);         /* orange */
+  --chart-4: oklch(0.627 0.17 149.2);         /* green */
+  --chart-5: oklch(0.645 0.246 16.4);         /* rose */
+
+  /* --- Sidebar --- */
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.51 0.17 277);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.92 0 0);           /* サイドバー面上のホバー。背景(0.985)と明確に差をつける（0.97ではほぼ同色でホバーが見えない） */
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.51 0.17 277);
+
+  /* --- Shape --- */
+  --radius: 0.5rem;                            /* 8px: ボタン・入力欄基準 */
+
+  /* --- Typography --- */
+  --font-sans: "Inter", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+.dark {
+  /* --- Surface: 真っ黒(#000)は使わない。near-black + サーフェス段差 --- */
+  --background: oklch(0.145 0 0);             /* ≈ #0a0a0b */
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.185 0 0);                   /* 背景より一段リフト */
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+
+  /* --- Accent: hoverで明るくしてもAAを維持できる暗さのインディゴ --- */
+  --primary: oklch(0.48 0.17 276);           /* 白文字≈6.4:1。baseを暗めに置くことでhover(+0.08)でもAAを確保 */
+  --primary-foreground: oklch(0.985 0 0);
+  --primary-hover: oklch(0.56 0.17 276);     /* ΔL0.08明るく（ダークのホバーは地色から遠ざける=明るく）。白文字≈4.8:1でAA維持 */
+
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --secondary-hover: oklch(0.32 0 0);         /* ダークでは--accent(0.269)がsecondaryと同値のため、専用の明るい段を使う */
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --selected-bg: oklch(0.253 0.045 277.2);    /* 選択・現在地の専用背景。card面との差をライトと近い強さに揃える */
+
+  --destructive: oklch(0.704 0.191 22.2);     /* エラー文字・枠線用。暗背景上でAAを満たす */
+  --destructive-foreground: oklch(0.985 0 0);
+  --destructive-button: oklch(0.50 0.19 27);           /* 塗りの破壊的ボタン背景。白文字≈5.9:1（hover+0.08でもAA維持できる暗さ） */
+  --destructive-button-hover: oklch(0.58 0.19 27);     /* ΔL0.08明るく。白文字≈4.6:1でAA維持 */
+  --success: oklch(0.696 0.17 162.5);
+  --warning: oklch(0.828 0.189 84.4);
+
+  --border: oklch(1 0 0 / 10%);               /* 白10%のヘアライン */
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.48 0.17 276);
+
+  --chart-1: oklch(0.48 0.17 276);
+  --chart-2: oklch(0.696 0.17 162.5);
+  --chart-3: oklch(0.769 0.188 70.1);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.4);
+
+  --sidebar: oklch(0.185 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.48 0.17 276);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.48 0.17 276);
+}
+
+/*
+ * 【Tailwind v4 での追加手順】
+ * shadcn/ui init が globals.css に生成する @theme inline ブロックはそのまま残し、
+ * そのブロックの「中」に以下の7行を追記する（このシステム独自のトークンの登録。
+ * background / card / sidebar 系など標準トークンの登録は init が生成済みなので不要）:
+ *
+ *   --color-success: var(--success);
+ *   --color-warning: var(--warning);
+ *   --color-primary-hover: var(--primary-hover);
+ *   --color-secondary-hover: var(--secondary-hover);
+ *   --color-destructive-button: var(--destructive-button);
+ *   --color-destructive-button-hover: var(--destructive-button-hover);
+ *   --color-selected-bg: var(--selected-bg);
+ *
+ * 使用例:
+ * - primary: <Button className="hover:bg-primary-hover active:bg-primary">
+ * - destructive: <Button className="bg-destructive-button hover:bg-destructive-button-hover active:bg-destructive-button text-white">
+ *   または Button のバリアント定義側で hover:bg-primary/90 等を上記トークンへ置換。
+ * - 押下(:active)中は背景を通常色に戻す（ホバーで暗く→押すと戻る、が押下フィードバック。DESIGN.md Buttons参照）
+ */
